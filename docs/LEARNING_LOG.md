@@ -72,3 +72,16 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 * Expanded `192.168.1.0/29` into 6 usable IPs in Python.
 * Benchmarked 10-port scan speed before (`5.16s`) and after (`0.54s`) adding `ThreadPoolExecutor` (~9.5x speedup).
 * Verified 11/11 unit tests passing in `pytest`.
+
+---
+
+## Entry 05 — 2026-11-29: Structured Data Models (`dataclasses`) & CLI (`argparse`)
+
+### 1. Concepts Learned
+* **`@dataclass` & `asdict()`:** Bundling scan metadata (`host`, `open_ports`, `duration_seconds`, `scanned_at`) into clean Python objects that convert to dictionaries/JSON for APIs and frontends.
+* **CLI Design (`argparse`):** Building real terminal flags (`--target`, `--ports`, `--json`, `--help`) so tools can be run without editing source code.
+
+### 2. Practical Exercises Completed
+* Converted a dataclass to formatted JSON in PowerShell.
+* Ran PHANTOM's new `recon.cli` against `127.0.0.1` (13 ports in `0.506s`) and verified `8.8.8.8` is blocked by the scope guardrail.
+* Verified 12/12 unit tests passing in `pytest`.

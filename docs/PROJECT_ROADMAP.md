@@ -8,8 +8,8 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 
 | Module / Milestone | Focus Area | Status | Planned Timeline |
 |---|---|:---:|---|
-| **Phase 0: Environment & Architecture** | Project skeleton, virtual environment, Git, documentation suite | 🟢 In Progress | Days 1–2 |
-| **Module 01: RECON** | IP subnet math, TCP handshakes, Python socket scanner, host discovery | ⚪ Pending | Days 3–10 |
+| **Phase 0: Environment & Architecture** | Project skeleton, virtual environment, Git, documentation suite | 🟢 Complete | Days 1–2 |
+| **Module 01: RECON** | IP subnet math, TCP handshakes, Python socket scanner, host discovery | 🟢 Complete | Days 3–5 |
 | **Module 02: FINGERPRINT** | Banner grabbing, protocol probes (HTTP/SSH), Nmap wrapper & XML parser | ⚪ Pending | Days 11–18 |
 | **Module 03: VULNINTEL** | NIST NVD API client, rate limiting, SQLite caching, version matching | ⚪ Pending | Days 19–26 |
 | **Module 04: RISK ENGINE** | Quantitative risk algorithm (CVSS + exposure + asset weight), explainability | ⚪ Pending | Days 27–32 |
@@ -38,4 +38,4 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 - [x] Scope allowlisting and security guardrails (`phantom/core/scope.py`).
 - [x] CIDR subnet parsing and IP validation (`expand_targets`).
 - [x] Concurrency / multithreaded scanning (`ThreadPoolExecutor`, 9.5x speedup).
-- [ ] Structured scan results & CLI runner for RECON.
+- [x] Structured scan results & CLI runner for RECON (`HostScanResult`, `recon/cli.py`).

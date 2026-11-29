@@ -1,7 +1,7 @@
 import socket
 import pytest
 from phantom.core.scope import UnauthorizedTargetError
-from phantom.modules.recon.prober import is_port_open, scan_ports
+from phantom.modules.recon.prober import HostScanResult, is_port_open, scan_host, scan_ports
 
 
 def test_open_port_detected():
@@ -34,3 +34,18 @@ def test_scan_ports_blocks_public_ip():
     """Verify scan_ports refuses to scan public IPs by default."""
     with pytest.raises(UnauthorizedTargetError):
         scan_ports("8.8.8.8", [80])
+
+
+def test_scan_host_returns_structured_result():
+    """Verify scan_host returns a HostScanResult with valid metadata and JSON dict."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+        server.bind(("127.0.0.1", 0))
+        server.listen(1)
+        open_port = server.getsockname()[1]
+
+        res = scan_host("127.0.0.1", [open_port, 59997], timeout=0.3)
+        assert isinstance(res, HostScanResult)
+        assert res.host == "127.0.0.1"
+        assert res.open_ports == [open_port]
+        assert res.scanned_ports_count == 2
+        assert res.to_dict()["host"] == "127.0.0.1"

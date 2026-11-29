@@ -1,7 +1,24 @@
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
 import socket
+import time
 
 from phantom.core.scope import UnauthorizedTargetError, is_authorized_target
+
+
+@dataclass
+class HostScanResult:
+    """Structured result for a TCP port scan against a single host."""
+
+    host: str
+    open_ports: list[int]
+    scanned_ports_count: int
+    duration_seconds: float
+    scanned_at: str
+
+    def to_dict(self) -> dict:
+        return asdict(self)
 
 
 def is_port_open(host: str, port: int, timeout: float = 1.0) -> bool:
@@ -35,6 +52,33 @@ def scan_ports(
         results = executor.map(lambda p: (p, is_port_open(host, p, timeout)), ports)
 
     return sorted(port for port, is_open in results if is_open)
+
+
+def scan_host(
+    host: str,
+    ports: list[int],
+    timeout: float = 1.0,
+    allow_public: bool = False,
+    max_workers: int = 20,
+) -> HostScanResult:
+    """Scan a host and return a structured HostScanResult."""
+    start = time.perf_counter()
+    open_ports = scan_ports(
+        host=host,
+        ports=ports,
+        timeout=timeout,
+        allow_public=allow_public,
+        max_workers=max_workers,
+    )
+    duration = round(time.perf_counter() - start, 3)
+    timestamp = datetime.now(timezone.utc).isoformat()
+    return HostScanResult(
+        host=host,
+        open_ports=open_ports,
+        scanned_ports_count=len(ports),
+        duration_seconds=duration,
+        scanned_at=timestamp,
+    )
 
 
 if __name__ == "__main__":
