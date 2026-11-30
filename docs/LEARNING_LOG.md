@@ -85,3 +85,17 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 * Converted a dataclass to formatted JSON in PowerShell.
 * Ran PHANTOM's new `recon.cli` against `127.0.0.1` (13 ports in `0.506s`) and verified `8.8.8.8` is blocked by the scope guardrail.
 * Verified 12/12 unit tests passing in `pytest`.
+
+---
+
+## Entry 06 — 2026-11-30: Banner Grabbing & Regex Service Identification
+
+### 1. Concepts Learned
+* **Banner Grabbing:** Connecting to open ports and reading server greetings (like `SSH-2.0-...`) or sending protocol probes (like `HEAD / HTTP/1.1`) to uncover `Server:` headers.
+* **Bytes vs. Strings:** Sockets transmit raw `bytes` (`b"..."`), requiring `.encode()` before sending and `.decode()` when reading.
+* **Regex Extraction (`re.search`):** Writing patterns to extract clean `(service, version)` pairs from multi-line banners, with well-known port fallbacks when banners are empty.
+
+### 2. Practical Exercises Completed
+* Probed a temporary local Python HTTP server and observed `Server: SimpleHTTP/0.6 Python/3.13.5`.
+* Extracted `8.9p1` from an SSH banner using `re.search`.
+* Verified 17/17 unit tests passing across `recon`, `scope`, and `fingerprint`.
