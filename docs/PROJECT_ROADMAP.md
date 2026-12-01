@@ -10,8 +10,8 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 |---|---|:---:|---|
 | **Phase 0: Environment & Architecture** | Project skeleton, virtual environment, Git, documentation suite | 🟢 Complete | Days 1–2 |
 | **Module 01: RECON** | IP subnet math, TCP handshakes, Python socket scanner, host discovery | 🟢 Complete | Days 3–5 |
-| **Module 02: FINGERPRINT** | Banner grabbing, protocol probes (HTTP/SSH), Nmap wrapper & XML parser | 🟡 In Progress | Days 6–10 |
-| **Module 03: VULNINTEL** | NIST NVD API client, rate limiting, SQLite caching, version matching | ⚪ Pending | Days 19–26 |
+| **Module 02: FINGERPRINT** | Banner grabbing, protocol probes (HTTP/SSH), Nmap wrapper & XML parser | 🟢 Core Complete | Days 6–7 |
+| **Module 03: VULNINTEL** | NIST NVD API client, rate limiting, SQLite caching, version matching | ⚪ Pending | Days 8–14 |
 | **Module 04: RISK ENGINE** | Quantitative risk algorithm (CVSS + exposure + asset weight), explainability | ⚪ Pending | Days 27–32 |
 | **Module 05: ATTACK MAP** | FastAPI backend endpoints, React / Tailwind dashboard, Cytoscape graph | ⚪ Pending | Days 33–40 |
 | **Module 06: DOSSIER** | Automated PDF reporting engine with remediation advice | ⚪ Pending | Days 41–45 |
@@ -44,4 +44,4 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 - [x] Banner grabbing (`grab_banner`) with scope guardrails.
 - [x] Regex service/version extraction (`identify_service`) + well-known port fallback.
 - [x] Unit tests including live local `HTTPServer` fingerprinting.
-- [ ] Chaining RECON + FINGERPRINT pipeline & detection limitations.
+- [x] Chaining RECON + FINGERPRINT pipeline (`phantom/core/pipeline.py`) & confidence scoring.

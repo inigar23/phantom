@@ -1,5 +1,6 @@
 """Banner grabbing and regex-based service identification."""
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 import re
 import socket
@@ -31,6 +32,7 @@ class ServiceFingerprint:
     port: int
     service: str
     version: str
+    confidence: str
     raw_banner: str
 
     def to_dict(self) -> dict:
@@ -67,11 +69,11 @@ def grab_banner(
         return ""
 
 
-def identify_service(banner: str, port: int) -> tuple[str, str]:
-    """Extract (service, version) from a banner string, falling back to port hints."""
+def identify_service(banner: str, port: int) -> tuple[str, str, str]:
+    """Extract (service, version, confidence) from a banner, falling back to port hints."""
     ssh_match = re.search(r"SSH-[\d.]+-OpenSSH_([\w.]+)", banner)
     if ssh_match:
-        return ("OpenSSH", ssh_match.group(1))
+        return ("OpenSSH", ssh_match.group(1), "high")
 
     server_match = re.search(r"Server:\s*([^\r\n]+)", banner, re.IGNORECASE)
     if server_match:
@@ -79,10 +81,10 @@ def identify_service(banner: str, port: int) -> tuple[str, str]:
         first_token = server_header.split()[0]
         if "/" in first_token:
             name, version = first_token.split("/", 1)
-            return (name, version)
-        return (first_token, "")
+            return (name, version, "high")
+        return (first_token, "", "medium")
 
-    return (WELL_KNOWN_PORTS.get(port, "unknown"), "")
+    return (WELL_KNOWN_PORTS.get(port, "unknown"), "", "low")
 
 
 def fingerprint_port(
@@ -93,11 +95,33 @@ def fingerprint_port(
 ) -> ServiceFingerprint:
     """Grab banner and identify service/version for an authorized host:port."""
     raw_banner = grab_banner(host, port, timeout=timeout, allow_public=allow_public)
-    service, version = identify_service(raw_banner, port)
+    service, version, confidence = identify_service(raw_banner, port)
     return ServiceFingerprint(
         host=host,
         port=port,
         service=service,
         version=version,
+        confidence=confidence,
         raw_banner=raw_banner,
     )
+
+
+def fingerprint_open_ports(
+    host: str,
+    ports: list[int],
+    timeout: float = 1.5,
+    allow_public: bool = False,
+    max_workers: int = 10,
+) -> list[ServiceFingerprint]:
+    """Fingerprint multiple open ports concurrently on an authorized host."""
+    if not ports:
+        return []
+    worker_count = max(1, min(max_workers, len(ports)))
+    with ThreadPoolExecutor(max_workers=worker_count) as executor:
+        results = list(
+            executor.map(
+                lambda p: fingerprint_port(host, p, timeout=timeout, allow_public=allow_public),
+                ports,
+            )
+        )
+    return sorted(results, key=lambda fp: fp.port)

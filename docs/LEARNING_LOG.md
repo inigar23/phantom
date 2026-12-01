@@ -99,3 +99,15 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 * Probed a temporary local Python HTTP server and observed `Server: SimpleHTTP/0.6 Python/3.13.5`.
 * Extracted `8.9p1` from an SSH banner using `re.search`.
 * Verified 17/17 unit tests passing across `recon`, `scope`, and `fingerprint`.
+
+---
+
+## Entry 07 — 2026-12-01: Detection Confidence & Chaining RECON ➔ FINGERPRINT
+
+### 1. Concepts Learned
+* **Detection Confidence (`high` / `medium` / `low`):** Banner + version match = `high`, banner without version = `medium`, port-number guess only = `low`. Prevents downstream risk scoring from overreacting to unverified guesses.
+* **Pipeline Architecture:** Chaining `scan_host()` (`RECON`) directly into `fingerprint_open_ports()` (`FINGERPRINT`) via `assess_host()` produces a single unified JSON assessment.
+
+### 2. Practical Exercises Completed
+* Tested `identify_service` on OpenSSH running on non-standard port `8080` vs. silent port `80`.
+* Ran `assess_host('127.0.0.1', [135, 445])` end-to-end and verified **19/19** unit tests pass in `pytest`.
