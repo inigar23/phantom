@@ -122,3 +122,19 @@ This document records every daily 60-minute development session, evaluating prog
 * **Session Evaluation:** 🟢 **GREEN — CONTINUE (Module 02: FINGERPRINT Core Complete!)**
 * **Next Session Objective:**
   - **Day 8: Module 03 (`VULNINTEL`) Begins — CVEs, CVSS & NIST NVD API** (How vulnerability databases work, querying NVD REST APIs, and why version matching != proof of exploitability).
+
+---
+
+## Session 08 — 2026-12-04
+* **Objective:** Begin Module 03 (`VULNINTEL`) with CVE/CVSS fundamentals and a resilient NIST NVD REST API v2.0 client.
+* **Delivered Today:**
+  - Queried live NIST NVD JSON API for `CVE-2021-41773` (CVSS 9.8 Critical).
+  - Learned the "Version-Match Trap" (why version matches are `potential`, not confirmed exploits).
+  - Built `phantom/modules/vulnintel/__init__.py` and `nvd_client.py` (`VulnerabilityMatch`, `parse_nvd_response`, `search_cves`).
+  - Created offline mocked unit tests in `tests/unit/test_vulnintel.py`.
+* **Test Results:**
+  - Live `search_cves('Apache 2.4.49', max_results=3)` returned `CVE-2021-41773` & `CVE-2021-42013` (both CVSS `9.8` CRITICAL, `status: "potential"`).
+  - `.\.venv\Scripts\python.exe -m pytest -v` **PASSED**: **23 passed in 5.54s**.
+* **Session Evaluation:** 🟢 **GREEN — CONTINUE**
+* **Next Session Objective:**
+  - **Day 9: SQLite Caching for NVD (`VULNINTEL`) & Chaining Into the Pipeline** (Avoiding NVD rate limits by caching CVE lookups locally in SQLite + wiring `VULNINTEL` into `assess_host()`).

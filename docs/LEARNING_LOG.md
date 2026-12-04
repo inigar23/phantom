@@ -111,3 +111,16 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 ### 2. Practical Exercises Completed
 * Tested `identify_service` on OpenSSH running on non-standard port `8080` vs. silent port `80`.
 * Ran `assess_host('127.0.0.1', [135, 445])` end-to-end and verified **19/19** unit tests pass in `pytest`.
+
+---
+
+## Entry 08 — 2026-12-04: CVEs, CVSS & NIST NVD REST API
+
+### 1. Concepts Learned
+* **CVE & CVSS:** Global vulnerability IDs (e.g., `CVE-2021-41773`) paired with 0.0–10.0 severity scores (`9.0–10.0` = Critical).
+* **The Version-Match Trap:** Detecting a software version string does not prove exploitability (patches/backports or disabled features may mitigate it), so matches are marked `"potential"`.
+* **Mocked API Testing (`monkeypatch`):** Replacing `urllib.request.urlopen` in unit tests so tests run fast, reliably, and offline without hitting live NIST rate limits.
+
+### 2. Practical Exercises Completed
+* Queried NIST NVD REST API v2.0 live for `Apache 2.4.49` and retrieved `CVE-2021-41773` and `CVE-2021-42013`.
+* Verified **23/23** unit tests pass in `pytest`.
