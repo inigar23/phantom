@@ -170,3 +170,19 @@ This document records every daily 60-minute development session, evaluating prog
 * **Session Evaluation:** 🟢 **GREEN — CONTINUE (Module 04: RISK ENGINE Complete!)**
 * **Next Session Objective:**
   - **Day 11: Module 05 (`ATTACK MAP`) Begins — Graph Theory (`NetworkX`) & FastAPI Backend** (Modeling Host ➔ Port ➔ Service ➔ CVE as a directed graph and serving PHANTOM over HTTP).
+
+---
+
+## Session 11 — 2026-12-09
+* **Objective:** Build Module 05 (`ATTACK MAP`) graph engine with `NetworkX` and export Cytoscape.js-compatible JSON.
+* **Delivered Today:**
+  - Installed `networkx 3.7` inside `.venv` and pinned it in `requirements.txt`.
+  - Learned directed graph modeling (`DiGraph`: `Nodes` + `Edges` for `Host ➔ Port ➔ Service ➔ CVE`).
+  - Created `phantom/modules/attackmap/__init__.py` and `graph.py` (`build_attack_graph`, `export_cytoscape_json`).
+  - Created `tests/unit/test_attackmap.py`.
+* **Test Results:**
+  - Live `127.0.0.1` assessment exported a 5-node, 4-edge Cytoscape graph JSON.
+  - `.\.venv\Scripts\python.exe -m pytest -v` **PASSED**: **29 passed**.
+* **Session Evaluation:** 🟢 **GREEN — CONTINUE (Module 05 Graph Engine Complete!)**
+* **Next Session Objective:**
+  - **Day 12: FastAPI Backend Begins — Turning PHANTOM Into a Live Web API** (Installing `fastapi` + `uvicorn`, creating `/api/health`, `/api/scan`, and testing live Swagger UI `/docs`).

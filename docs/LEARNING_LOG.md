@@ -148,3 +148,15 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 ### 2. Practical Exercises Completed
 * Calculated `Prod Internet DB (10.0)` vs. `Local Test Box (1.94)` for identical `CVSS 9.8` findings.
 * Verified **28/28** unit tests pass across Modules 01–04.
+
+---
+
+## Entry 11 — 2026-12-09: Attack Graphs (`NetworkX`) & Cytoscape JSON
+
+### 1. Concepts Learned
+* **Directed Graphs (`nx.DiGraph`):** Modeling attack surfaces as one-way paths (`Host ➔ Port ➔ Service ➔ CVE`) using Nodes and Edges.
+* **Cytoscape.js Export:** Transforming `NetworkX` nodes and edges into `{nodes: [{data: ...}], edges: [{data: ...}]}` JSON for interactive frontend graph visualization.
+
+### 2. Practical Exercises Completed
+* Installed `networkx 3.7` and built a 4-node attack path in Python.
+* Exported a live `127.0.0.1` assessment to a 5-node, 4-edge Cytoscape JSON graph and verified **29/29** unit tests pass.
