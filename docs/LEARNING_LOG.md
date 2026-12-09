@@ -124,3 +124,15 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 ### 2. Practical Exercises Completed
 * Queried NIST NVD REST API v2.0 live for `Apache 2.4.49` and retrieved `CVE-2021-41773` and `CVE-2021-42013`.
 * Verified **23/23** unit tests pass in `pytest`.
+
+---
+
+## Entry 09 — 2026-12-09: SQLite Caching & Parameterized Queries
+
+### 1. Concepts Learned
+* **Local SQLite Caching:** Storing NVD API JSON responses locally with a TTL timestamp avoids NIST rate limits and cuts repeat lookup latency from seconds to milliseconds.
+* **Parameterized SQL (`?`):** Using `?` placeholders in `sqlite3` prevents SQL Injection when querying or inserting user/service strings.
+
+### 2. Practical Exercises Completed
+* Tested in-memory `sqlite3` table creation and parameterized `SELECT`.
+* Benchmarked `NVDCache` miss (`3.318s`) vs. hit (`0.003s`) and verified **25/25** unit tests pass.

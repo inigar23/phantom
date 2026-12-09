@@ -3,8 +3,10 @@ import json
 import urllib.error
 import urllib.request
 
+from phantom.modules.vulnintel.cache import NVDCache
 from phantom.modules.vulnintel.nvd_client import (
     VulnerabilityMatch,
+    lookup_service_cves,
     parse_nvd_response,
     search_cves,
 )
@@ -72,3 +74,33 @@ def test_search_cves_handles_network_error_gracefully(monkeypatch):
 
 def test_search_cves_empty_keyword_returns_empty():
     assert search_cves("   ") == []
+
+
+def test_nvd_cache_hit_avoids_second_network_call(tmp_path, monkeypatch):
+    calls = {"count": 0}
+
+    class _FakeResp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            self.close()
+
+    def _counting_urlopen(req, timeout=10.0):
+        calls["count"] += 1
+        return _FakeResp(json.dumps(SAMPLE_NVD_PAYLOAD).encode("utf-8"))
+
+    monkeypatch.setattr(urllib.request, "urlopen", _counting_urlopen)
+    cache = NVDCache(db_path=tmp_path / "test_cache.db")
+
+    first = search_cves("Apache 2.4.49", cache=cache)
+    second = search_cves("Apache 2.4.49", cache=cache)
+
+    assert len(first) == 1
+    assert len(second) == 1
+    assert second[0].cve_id == "CVE-2021-41773"
+    assert calls["count"] == 1
+
+
+def test_lookup_service_cves_skips_when_version_missing():
+    assert lookup_service_cves("msrpc", "") == []

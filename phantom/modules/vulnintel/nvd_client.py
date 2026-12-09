@@ -2,9 +2,13 @@
 
 from dataclasses import asdict, dataclass
 import json
+from typing import TYPE_CHECKING
 import urllib.error
 import urllib.parse
 import urllib.request
+
+if TYPE_CHECKING:
+    from phantom.modules.vulnintel.cache import NVDCache
 
 NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 
@@ -79,11 +83,17 @@ def search_cves(
     keyword: str,
     max_results: int = 5,
     timeout: float = 10.0,
+    cache: "NVDCache | None" = None,
 ) -> list[VulnerabilityMatch]:
-    """Query the NIST NVD API for potential CVEs matching a software/version keyword."""
+    """Query the NIST NVD API (or local cache) for potential CVEs matching a keyword."""
     cleaned = keyword.strip()
     if not cleaned:
         return []
+
+    if cache is not None:
+        cached = cache.get(cleaned)
+        if cached is not None:
+            return cached
 
     encoded = urllib.parse.quote_plus(cleaned)
     url = f"{NVD_API_URL}?keywordSearch={encoded}&resultsPerPage={max_results}"
@@ -95,6 +105,27 @@ def search_cves(
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
-        return parse_nvd_response(payload)
+        matches = parse_nvd_response(payload)
+        if cache is not None:
+            cache.set(cleaned, matches)
+        return matches
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError):
         return []
+
+
+def lookup_service_cves(
+    service: str,
+    version: str,
+    max_results: int = 5,
+    timeout: float = 10.0,
+    cache: "NVDCache | None" = None,
+) -> list[VulnerabilityMatch]:
+    """Look up potential CVEs for a fingerprinted service only when a version is known."""
+    if not service.strip() or not version.strip():
+        return []
+    return search_cves(
+        f"{service.strip()} {version.strip()}",
+        max_results=max_results,
+        timeout=timeout,
+        cache=cache,
+    )

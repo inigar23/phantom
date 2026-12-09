@@ -11,8 +11,8 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 | **Phase 0: Environment & Architecture** | Project skeleton, virtual environment, Git, documentation suite | 🟢 Complete | Days 1–2 |
 | **Module 01: RECON** | IP subnet math, TCP handshakes, Python socket scanner, host discovery | 🟢 Complete | Days 3–5 |
 | **Module 02: FINGERPRINT** | Banner grabbing, protocol probes (HTTP/SSH), Nmap wrapper & XML parser | 🟢 Core Complete | Days 6–7 |
-| **Module 03: VULNINTEL** | NIST NVD API client, rate limiting, SQLite caching, version matching | 🟡 In Progress | Days 8–10 |
-| **Module 04: RISK ENGINE** | Quantitative risk algorithm (CVSS + exposure + asset weight), explainability | ⚪ Pending | Days 27–32 |
+| **Module 03: VULNINTEL** | NIST NVD API client, rate limiting, SQLite caching, version matching | 🟢 Complete | Days 8–9 |
+| **Module 04: RISK ENGINE** | Quantitative risk algorithm (CVSS + exposure + asset weight), explainability | ⚪ Pending | Days 10–12 |
 | **Module 05: ATTACK MAP** | FastAPI backend endpoints, React / Tailwind dashboard, Cytoscape graph | ⚪ Pending | Days 33–40 |
 | **Module 06: DOSSIER** | Automated PDF reporting engine with remediation advice | ⚪ Pending | Days 41–45 |
 | **Phase 7: Hardening & Testing** | Unit tests (`pytest`), security input sanitization, edge cases | ⚪ Pending | Days 46–50 |
@@ -48,5 +48,5 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 
 ### Module 03: VULNINTEL (Vulnerability Intelligence)
 - [x] NIST NVD REST API v2.0 client (`nvd_client.py`) & mocked unit tests.
-- [ ] Local SQLite caching to prevent NVD rate-limiting.
-- [ ] Chaining `VULNINTEL` into `assess_host()` pipeline.
+- [x] Local SQLite caching (`NVDCache`, `3.318s` ➔ `0.003s`) to prevent NVD rate-limiting.
+- [x] Chaining `VULNINTEL` into `assess_host()` pipeline (`phantom/core/pipeline.py`).
