@@ -12,8 +12,8 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 | **Module 01: RECON** | IP subnet math, TCP handshakes, Python socket scanner, host discovery | 🟢 Complete | Days 3–5 |
 | **Module 02: FINGERPRINT** | Banner grabbing, protocol probes (HTTP/SSH), Nmap wrapper & XML parser | 🟢 Core Complete | Days 6–7 |
 | **Module 03: VULNINTEL** | NIST NVD API client, rate limiting, SQLite caching, version matching | 🟢 Complete | Days 8–9 |
-| **Module 04: RISK ENGINE** | Quantitative risk algorithm (CVSS + exposure + asset weight), explainability | ⚪ Pending | Days 10–12 |
-| **Module 05: ATTACK MAP** | FastAPI backend endpoints, React / Tailwind dashboard, Cytoscape graph | ⚪ Pending | Days 33–40 |
+| **Module 04: RISK ENGINE** | Quantitative risk algorithm (CVSS + exposure + asset weight), explainability | 🟢 Complete | Day 10 |
+| **Module 05: ATTACK MAP** | FastAPI backend endpoints, React / Tailwind dashboard, Cytoscape graph | ⚪ Pending | Days 11–14 |
 | **Module 06: DOSSIER** | Automated PDF reporting engine with remediation advice | ⚪ Pending | Days 41–45 |
 | **Phase 7: Hardening & Testing** | Unit tests (`pytest`), security input sanitization, edge cases | ⚪ Pending | Days 46–50 |
 | **Phase 8: DevSecOps & Portfolio** | Docker container, GitHub Actions CI/CD, polished README, demo video | ⚪ Pending | Days 51–55 |
@@ -50,3 +50,7 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 - [x] NIST NVD REST API v2.0 client (`nvd_client.py`) & mocked unit tests.
 - [x] Local SQLite caching (`NVDCache`, `3.318s` ➔ `0.003s`) to prevent NVD rate-limiting.
 - [x] Chaining `VULNINTEL` into `assess_host()` pipeline (`phantom/core/pipeline.py`).
+
+### Module 04: RISK ENGINE (Risk Prioritization)
+- [x] Explainable contextual risk scoring (`scorer.py`, `infer_exposure`, `prioritize_assessment`).
+- [x] Integrated into `assess_host()` pipeline & unit tested (`test_risk.py`).

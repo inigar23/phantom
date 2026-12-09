@@ -136,3 +136,15 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 ### 2. Practical Exercises Completed
 * Tested in-memory `sqlite3` table creation and parameterized `SELECT`.
 * Benchmarked `NVDCache` miss (`3.318s`) vs. hit (`0.003s`) and verified **25/25** unit tests pass.
+
+---
+
+## Entry 10 — 2026-12-09: Contextual Risk Scoring & Explainability
+
+### 1. Concepts Learned
+* **CVSS ≠ Risk:** Two hosts with the same CVSS 9.8 vulnerability have completely different real-world risk depending on network exposure (`internet` vs `localhost`), asset criticality, and detection confidence.
+* **Explainable Decisions:** Returning the exact weighted formula alongside every `0.0–10.0` score lets security engineers verify and trust prioritization.
+
+### 2. Practical Exercises Completed
+* Calculated `Prod Internet DB (10.0)` vs. `Local Test Box (1.94)` for identical `CVSS 9.8` findings.
+* Verified **28/28** unit tests pass across Modules 01–04.

@@ -154,3 +154,19 @@ This document records every daily 60-minute development session, evaluating prog
 * **Session Evaluation:** 🟢 **GREEN — CONTINUE (Module 03: VULNINTEL Complete!)**
 * **Next Session Objective:**
   - **Day 10: Module 04 (`RISK ENGINE`) Begins — Explainable Risk Prioritization** (Why CVSS alone isn't enough, combining CVSS + Exposure + Confidence + Asset Criticality into a 0.0–10.0 score).
+
+---
+
+## Session 10 — 2026-12-09
+* **Objective:** Build Module 04 (`RISK ENGINE`) with explainable contextual risk scoring and integrate it into `assess_host()`.
+* **Delivered Today:**
+  - Learned why CVSS alone != real risk (exposure, asset criticality, and detection confidence weights).
+  - Created `phantom/modules/risk/__init__.py` and `scorer.py` (`RiskAssessment`, `infer_exposure`, `score_finding`, `prioritize_assessment`).
+  - Wired `prioritize_assessment()` into `phantom/core/pipeline.py` (now chaining 4 modules end-to-end).
+  - Created `tests/unit/test_risk.py` covering exposure classification, contextual scoring, and descending risk sorting.
+* **Test Results:**
+  - Live `score_finding` for `192.168.1.10` (`CVE-2021-41773`) produced `8.45 [HIGH]` with full formula explanation.
+  - `.\.venv\Scripts\python.exe -m pytest -v` **PASSED**: **28 passed in 7.20s**.
+* **Session Evaluation:** 🟢 **GREEN — CONTINUE (Module 04: RISK ENGINE Complete!)**
+* **Next Session Objective:**
+  - **Day 11: Module 05 (`ATTACK MAP`) Begins — Graph Theory (`NetworkX`) & FastAPI Backend** (Modeling Host ➔ Port ➔ Service ➔ CVE as a directed graph and serving PHANTOM over HTTP).
