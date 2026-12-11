@@ -57,5 +57,5 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 
 ### Module 05: ATTACK MAP (Exposure Visualization)
 - [x] `NetworkX` directed attack graph builder & Cytoscape JSON export (`attackmap/graph.py`).
-- [ ] FastAPI REST backend (`/api/scan`, `/api/health`).
+- [x] FastAPI REST backend (`/api/scan`, `/api/health`) with Pydantic & CORS (`phantom/api/app.py`).
 - [ ] React + Tailwind + Cytoscape.js interactive dashboard.

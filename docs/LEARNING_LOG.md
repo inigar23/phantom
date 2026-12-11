@@ -160,3 +160,16 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 ### 2. Practical Exercises Completed
 * Installed `networkx 3.7` and built a 4-node attack path in Python.
 * Exported a live `127.0.0.1` assessment to a 5-node, 4-edge Cytoscape JSON graph and verified **29/29** unit tests pass.
+
+---
+
+## Entry 12 — 2026-12-11: REST APIs, FastAPI & Pydantic Validation
+
+### 1. Concepts Learned
+* **REST APIs (`GET` vs `POST`):** Exposing Python security engines over HTTP so web frontends (React) can trigger scans and receive JSON.
+* **Pydantic Request Validation:** Enforcing strict port bounds (`1–65535`), max port count (`100`), and timeout limits (`0.1–5.0s`) automatically, returning `422 Unprocessable Entity` on invalid inputs.
+* **API Scope Enforcement:** Mapping `UnauthorizedTargetError` to `HTTP 403 Forbidden` so public IPs cannot be scanned via the web API.
+
+### 2. Practical Exercises Completed
+* Installed `fastapi`, `uvicorn`, and `httpx` in `.venv`.
+* Verified `GET /api/health` (`200`), `POST /api/scan` (`403` for `8.8.8.8`, `422` for port `99999`, `200` for local server) with **33/33** tests passing.

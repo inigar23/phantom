@@ -186,3 +186,17 @@ This document records every daily 60-minute development session, evaluating prog
 * **Session Evaluation:** 🟢 **GREEN — CONTINUE (Module 05 Graph Engine Complete!)**
 * **Next Session Objective:**
   - **Day 12: FastAPI Backend Begins — Turning PHANTOM Into a Live Web API** (Installing `fastapi` + `uvicorn`, creating `/api/health`, `/api/scan`, and testing live Swagger UI `/docs`).
+
+---
+
+## Session 12 — 2026-12-11
+* **Objective:** Build PHANTOM's FastAPI web backend with Pydantic validation, CORS, and scope-enforced HTTP endpoints.
+* **Delivered Today:**
+  - Installed `fastapi 0.167.0`, `uvicorn 0.56.0`, and `httpx 0.29.0` inside `.venv` and pinned them in `requirements.txt`.
+  - Created `phantom/api/__init__.py` and `phantom/api/app.py` (`GET /api/health`, `POST /api/scan`, `ScanRequest` Pydantic validator, `403` scope blocking, CORS middleware).
+  - Created `tests/unit/test_api.py` testing `200`, `403`, `422`, and live local HTTP server scanning through `TestClient`.
+* **Test Results:**
+  - `.\.venv\Scripts\python.exe -m pytest -v` **PASSED**: **33 passed in 10.37s**.
+* **Session Evaluation:** 🟢 **GREEN — CONTINUE**
+* **Next Session Objective:**
+  - **Day 13: Module 06 (`DOSSIER`) — Automated Security Report Generation** (Generating structured Markdown & PDF security assessment dossiers and adding `/api/report` download endpoint).
