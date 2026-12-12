@@ -14,7 +14,7 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 | **Module 03: VULNINTEL** | NIST NVD API client, rate limiting, SQLite caching, version matching | 🟢 Complete | Days 8–9 |
 | **Module 04: RISK ENGINE** | Quantitative risk algorithm (CVSS + exposure + asset weight), explainability | 🟢 Complete | Day 10 |
 | **Module 05: ATTACK MAP** | FastAPI backend endpoints, React / Tailwind dashboard, Cytoscape graph | 🟡 In Progress | Days 11–14 |
-| **Module 06: DOSSIER** | Automated PDF reporting engine with remediation advice | ⚪ Pending | Days 41–45 |
+| **Module 06: DOSSIER** | Automated PDF reporting engine with remediation advice | 🟢 Complete | Day 13 |
 | **Phase 7: Hardening & Testing** | Unit tests (`pytest`), security input sanitization, edge cases | ⚪ Pending | Days 46–50 |
 | **Phase 8: DevSecOps & Portfolio** | Docker container, GitHub Actions CI/CD, polished README, demo video | ⚪ Pending | Days 51–55 |
 
@@ -59,3 +59,7 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 - [x] `NetworkX` directed attack graph builder & Cytoscape JSON export (`attackmap/graph.py`).
 - [x] FastAPI REST backend (`/api/scan`, `/api/health`) with Pydantic & CORS (`phantom/api/app.py`).
 - [ ] React + Tailwind + Cytoscape.js interactive dashboard.
+
+### Module 06: DOSSIER (Security Reporting)
+- [x] Markdown & PDF dossier generator (`phantom/modules/dossier/reporter.py`).
+- [x] FastAPI `POST /api/report` PDF download endpoint & unit tests (`test_dossier.py`).

@@ -4,6 +4,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel, Field, field_validator
 
 from phantom.core.pipeline import assess_host
@@ -12,6 +13,7 @@ from phantom.modules.attackmap.graph import (
     build_attack_graph,
     export_cytoscape_json,
 )
+from phantom.modules.dossier.reporter import build_pdf_report
 from phantom.modules.vulnintel.cache import NVDCache
 
 DEFAULT_API_PORTS = [21, 22, 80, 135, 443, 445, 3306, 8080]
@@ -93,3 +95,28 @@ def run_scan(request: ScanRequest) -> dict:
         "target": request.target,
         "hosts": host_reports,
     }
+
+
+@app.post("/api/report")
+def generate_report(request: ScanRequest) -> Response:
+    """Run an authorized scan on the target host and return a downloadable PDF dossier."""
+    try:
+        targets = expand_targets(request.target)
+    except UnauthorizedTargetError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+    cache = NVDCache() if request.enable_vulnintel else None
+    assessment = assess_host(
+        host=targets[0],
+        ports=request.ports,
+        timeout=request.timeout,
+        enable_vulnintel=request.enable_vulnintel,
+        cache=cache,
+        asset_criticality=request.asset_criticality,
+    )
+    pdf_bytes = build_pdf_report(assessment)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="phantom-dossier.pdf"'},
+    )

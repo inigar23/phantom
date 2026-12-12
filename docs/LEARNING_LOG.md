@@ -173,3 +173,16 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 ### 2. Practical Exercises Completed
 * Installed `fastapi`, `uvicorn`, and `httpx` in `.venv`.
 * Verified `GET /api/health` (`200`), `POST /api/scan` (`403` for `8.8.8.8`, `422` for port `99999`, `200` for local server) with **33/33** tests passing.
+
+---
+
+## Entry 13 — 2026-12-12: Automated PDF Reporting (`DOSSIER`)
+
+### 1. Concepts Learned
+* **PDF Magic Bytes (`%PDF-`):** Every valid PDF begins with `b"%PDF-"`, making it easy to assert file validity in automated tests.
+* **Font Encoding Safety:** Built-in PDF fonts like Helvetica expect Latin-1 characters, so normalizing symbols (`×` ➔ `x`) prevents encoding crashes when exporting risk explanations.
+* **HTTP File Downloads:** Setting `media_type="application/pdf"` and `Content-Disposition: attachment` instructs browsers to download the generated dossier directly.
+
+### 2. Practical Exercises Completed
+* Installed `fpdf2 2.9.0` and generated in-memory `%PDF-` bytes.
+* Built `reporter.py` + `POST /api/report` and verified **36/36** unit tests pass.

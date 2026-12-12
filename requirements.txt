@@ -13,3 +13,6 @@ networkx>=3.0
 fastapi>=0.100.0
 uvicorn>=0.20.0
 httpx>=0.25.0
+
+# Reporting
+fpdf2>=2.8.0
