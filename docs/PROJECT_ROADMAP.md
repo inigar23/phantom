@@ -58,7 +58,8 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 ### Module 05: ATTACK MAP (Exposure Visualization)
 - [x] `NetworkX` directed attack graph builder & Cytoscape JSON export (`attackmap/graph.py`).
 - [x] FastAPI REST backend (`/api/scan`, `/api/health`) with Pydantic & CORS (`phantom/api/app.py`).
-- [ ] React + Tailwind + Cytoscape.js interactive dashboard.
+- [x] React + Vite + Tailwind CSS + Cytoscape.js frontend scaffold (`frontend/`).
+- [ ] Interactive Scan Launcher, Findings Table, Attack Map & PDF download UI.
 
 ### Module 06: DOSSIER (Security Reporting)
 - [x] Markdown & PDF dossier generator (`phantom/modules/dossier/reporter.py`).

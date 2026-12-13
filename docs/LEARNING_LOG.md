@@ -186,3 +186,15 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 ### 2. Practical Exercises Completed
 * Installed `fpdf2 2.9.0` and generated in-memory `%PDF-` bytes.
 * Built `reporter.py` + `POST /api/report` and verified **36/36** unit tests pass.
+
+---
+
+## Entry 14 — 2026-12-13: React, Vite, Tailwind CSS & Frontend-Backend Communication
+
+### 1. Concepts Learned
+* **Frontend vs. Backend Tooling:** Node.js & `npm` manage JavaScript packages (`node_modules/`, excluded from Git just like `.venv/`), while Vite bundles React and Tailwind CSS for the browser.
+* **`fetch()` API:** How React sends HTTP requests to FastAPI (`http://127.0.0.1:8000/api/health`) and parses JSON responses.
+
+### 2. Practical Exercises Completed
+* Verified Node `v24.19.0` and npm `11.17.0`.
+* Installed `react`, `react-dom`, `cytoscape`, `tailwindcss`, and `vite` in `frontend/` and verified `npm run build` succeeded in `1.00s`.

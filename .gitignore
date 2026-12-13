@@ -36,3 +36,7 @@ Desktop.ini
 # Logs and Local Databases
 *.log
 *.db
+
+# Frontend Node dependencies and builds
+node_modules/
+frontend/dist/
