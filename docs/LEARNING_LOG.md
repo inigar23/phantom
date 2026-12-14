@@ -198,3 +198,15 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 ### 2. Practical Exercises Completed
 * Verified Node `v24.19.0` and npm `11.17.0`.
 * Installed `react`, `react-dom`, `cytoscape`, `tailwindcss`, and `vite` in `frontend/` and verified `npm run build` succeeded in `1.00s`.
+
+---
+
+## Entry 15 — 2026-12-14: Interactive Cytoscape.js Dashboard & Port Debugging
+
+### 1. Concepts Learned
+* **Frontend-Backend Port Separation:** FastAPI serves JSON/PDFs on `:8001`, while Vite/React serves the UI on `:5173`. Opening `:8001/` directly returns `404 Not Found` because the UI lives on `:5173`.
+* **Windows Port Conflicts (`WinError 10013`):** Making backend URLs configurable via environment variables (`VITE_API_URL`) avoids hardcoded port failures.
+* **Cytoscape.js Rendering:** Mounting directed `Host ➔ Port ➔ Service ➔ CVE` graphs with node-type color coding inside a React `useEffect` hook.
+
+### 2. Practical Exercises Completed
+* Launched Uvicorn on `--port 8001` and Vite on `:5173` and verified the live PHANTOM dashboard in the browser.

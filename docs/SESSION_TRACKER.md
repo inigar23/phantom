@@ -231,3 +231,17 @@ This document records every daily 60-minute development session, evaluating prog
 * **Session Evaluation:** 🟢 **GREEN — CONTINUE**
 * **Next Session Objective:**
   - **Day 15: Interactive PHANTOM Dashboard** (Scan Launcher form, live Findings & Risk Triage table, interactive Cytoscape.js Attack Map, and 1-click PDF Dossier download button).
+
+---
+
+## Session 15 — 2026-12-14
+* **Objective:** Build the full interactive React + Tailwind + Cytoscape.js dashboard and verify end-to-end live browser execution.
+* **Delivered Today:**
+  - Created `frontend/src/components/AttackMapGraph.jsx` (Cytoscape.js directed graph rendering Host ➔ Port ➔ Service ➔ CVE).
+  - Built `frontend/src/App.jsx` with Scan Launcher, `403`/`422` error banner, 4 KPI cards, Attack Map, Services table, Prioritized Risks list, and 1-click PDF Dossier download.
+  - Diagnosed and resolved Windows `WinError 10013` on port `8000` (logged as Issue #002 in `ISSUE_LOG.md`, configured FastAPI on `:8001` with `VITE_API_URL` support).
+* **Test Results:**
+  - Live Uvicorn (`http://127.0.0.1:8001`) + Vite (`http://localhost:5173`) verified end-to-end in browser.
+* **Session Evaluation:** 🟢 **GREEN — CONTINUE**
+* **Next Session Objective:**
+  - **Day 16: Dashboard UI/UX Polish + Scan History** (Applying user's custom UI/UX refinements and adding scan history / node click inspection).
