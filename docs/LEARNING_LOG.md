@@ -210,3 +210,14 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 
 ### 2. Practical Exercises Completed
 * Launched Uvicorn on `--port 8001` and Vite on `:5173` and verified the live PHANTOM dashboard in the browser.
+
+---
+
+## Entry 16 — 2026-12-21: Lilac Cipher OS UI/UX Redesign & Interactive Graph Events
+
+### 1. Concepts Learned
+* **Cytoscape Event Listeners (`cy.on("tap", "node", ...)`):** Capturing node clicks inside an imperative graph canvas and lifting selected node metadata back into React state (`NODE_INSPECTOR.TXT`).
+* **Design System Consistency:** Pairing editorial serif headlines (`Instrument Serif`) with monospace retro window chrome (`JetBrains Mono`) and accessible high-contrast tables.
+
+### 2. Practical Exercises Completed
+* Redesigned `App.jsx` and `AttackMapGraph.jsx` and verified `npm run build` (`31 modules transformed`).
