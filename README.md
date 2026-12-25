@@ -76,7 +76,7 @@ phantom/
 
 ## 5. Development Status
 
-* **Status:** Ongoing.
+* **Status:** Completed (v0.1.0 — All 6 modules, FastAPI + React dashboard, Docker, and GitHub Actions CI live).
 
 ---
 
