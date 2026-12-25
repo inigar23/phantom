@@ -259,3 +259,17 @@ This document records every daily 60-minute development session, evaluating prog
 * **Session Evaluation:** 🟢 **GREEN — CONTINUE**
 * **Next Session Objective:**
   - **Day 17: Docker Containerization (`Dockerfile` + `docker-compose.yml`) & GitHub Actions CI** (So PHANTOM runs anywhere with one command and tests run automatically on every push).
+
+---
+
+## Session 17 — 2026-12-25
+* **Objective:** Set up GitHub Actions CI/CD, containerize PHANTOM with Docker (`Dockerfile.backend`, `frontend/Dockerfile`, `docker-compose.yml`), and add CI badge + setup/evaluation docs to `README.md`.
+* **Delivered Today:**
+  - Created `.github/workflows/ci.yml` running Python 3.13 `pytest -v` and Node 22 `npm run build` on every push.
+  - Verified **PHANTOM CI #1** passed in **29s** on GitHub Actions (`2e6bbcc`).
+  - Created `.dockerignore`, `Dockerfile.backend`, `frontend/Dockerfile` (multi-stage Node + Nginx), and `docker-compose.yml`.
+  - Validated `docker compose config` cleanly.
+  - Added CI badge, Quick Start (Local + Docker), and measurable evaluation/limitations to `README.md`.
+* **Session Evaluation:** 🟢 **GREEN — CONTINUE (PHANTOM v0.1.0 Portfolio-Ready!)**
+* **Next Session Objective:**
+  - **Optional Day 18: Final Demo Screenshots & Portfolio Video** (Capture dashboard screenshots and record a 60-second walkthrough for LinkedIn/GitHub).

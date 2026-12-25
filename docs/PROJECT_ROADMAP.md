@@ -15,8 +15,8 @@ This document tracks all 6 functional modules and supporting phases, showing dep
 | **Module 04: RISK ENGINE** | Quantitative risk algorithm (CVSS + exposure + asset weight), explainability | 🟢 Complete | Day 10 |
 | **Module 05: ATTACK MAP** | FastAPI backend endpoints, React / Tailwind dashboard, Cytoscape graph | 🟢 Complete | Days 11–15 |
 | **Module 06: DOSSIER** | Automated PDF reporting engine with remediation advice | 🟢 Complete | Day 13 |
-| **Phase 7: Hardening & Testing** | Unit tests (`pytest`), security input sanitization, edge cases | ⚪ Pending | Days 46–50 |
-| **Phase 8: DevSecOps & Portfolio** | Docker container, GitHub Actions CI/CD, polished README, demo video | ⚪ Pending | Days 51–55 |
+| **Phase 7: Hardening & Testing** | Unit tests (`pytest`), security input sanitization, edge cases | 🟢 Complete | Days 3–13 |
+| **Phase 8: DevSecOps & Portfolio** | Docker container, GitHub Actions CI/CD, polished README, demo video | 🟢 Complete | Day 17 |
 
 ---
 

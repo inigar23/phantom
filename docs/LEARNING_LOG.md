@@ -221,3 +221,15 @@ A persistent record of cybersecurity concepts, software engineering principles, 
 
 ### 2. Practical Exercises Completed
 * Redesigned `App.jsx` and `AttackMapGraph.jsx` and verified `npm run build` (`31 modules transformed`).
+
+---
+
+## Entry 17 — 2026-12-25: GitHub Actions CI & Docker Containerization
+
+### 1. Concepts Learned
+* **Continuous Integration (CI):** Automating `pytest -v` and `npm run build` on cloud Linux runners on every `git push` to catch regressions early.
+* **Multi-Stage Docker Builds:** Building the React bundle in a Node container, then copying only `dist/` into a tiny `nginx:alpine` container for production serving.
+
+### 2. Practical Exercises Completed
+* Pushed `.github/workflows/ci.yml` and verified green CI run (`29s`) on GitHub Actions.
+* Validated `docker compose config` for the 2-container (`backend` + `frontend`) PHANTOM stack.

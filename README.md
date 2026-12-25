@@ -1,5 +1,7 @@
 # PHANTOM — Attack Surface Intelligence and Vulnerability Assessment Platform
 
+[![PHANTOM CI](https://github.com/inigar23/phantom/actions/workflows/ci.yml/badge.svg)](https://github.com/inigar23/phantom/actions/workflows/ci.yml)
+
 > **Tagline:** Discover. Analyze. Investigate. Secure.  
 > **Author:** Ragini V S (Computer and Communication Engineering, Amrita School of Engineering)  
 > **Mentor:** Antigravity (AI Technical Mentor & Software Architect)
@@ -75,3 +77,39 @@ phantom/
 ## 5. Development Status
 
 * **Status:** Ongoing.
+
+---
+
+## 6. Quick Start
+
+### Option A: Docker (1 Command)
+```bash
+docker compose up --build
+```
+Open **`http://localhost:5173`** in your browser.
+
+### Option B: Local Development
+```powershell
+# Terminal 1 — Backend API (:8001)
+.\.venv\Scripts\python.exe -m uvicorn phantom.api.app:app --port 8001 --reload
+
+# Terminal 2 — React Dashboard (:5173)
+cd frontend; npm run dev
+```
+
+Run automated tests:
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+---
+
+## 7. Measured Evaluation & Honest Limitations
+
+* **Automated Test Suite:** 36/36 Pytest unit tests passing (covering socket probing, CIDR/scope guardrails, banner fingerprinting, NVD API mocking & SQLite caching, risk scoring, Attack Map graph export, FastAPI endpoints, and PDF generation).
+* **Concurrency Speedup:** Multithreaded TCP port probing (`ThreadPoolExecutor`, 20 workers) reduced a 10-port local scan from **5.16s to 0.54s** (~9.5× faster).
+* **NVD Cache Speedup:** Local SQLite caching (`NVDCache`) reduced repeat CVE lookups from **3.318s to 0.003s** (~1,100× faster) and prevents NIST rate-limiting.
+* **Limitations:**
+  * Software version matches from NIST NVD are **potential** vulnerabilities, not proof of exploitability (vendor backports or disabled features may mitigate them).
+  * Services that do not return a banner on connect/HTTP `HEAD` fall back to well-known port hints with `"confidence": "low"`.
+  * Target scope guardrails block public IP scanning by default; only authorized local/private targets are permitted.
